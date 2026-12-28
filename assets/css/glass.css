@@ -95,6 +95,7 @@ body::before {
 }
 .mobile-nav-toggle:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
 .portfolio .portfolio-filters li { border-radius: 999px; }
+.portfolio .portfolio-filters li:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
 .scroll-top { border-radius: 50%; }
 .hero .social-links a, .header .theme-toggle {
   background: rgba(255, 255, 255, 0.14);

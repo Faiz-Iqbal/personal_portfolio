@@ -226,36 +226,20 @@
   });
 
   /**
-   * Init isotope layout and filters
+   * Portfolio filters
    */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
-
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
+  document.querySelectorAll('.portfolio-filters li').forEach(button => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      document.querySelector('.portfolio-filters .filter-active').classList.remove('filter-active');
+      button.classList.add('filter-active');
+      document.querySelectorAll('.portfolio-filters li').forEach(li => li.setAttribute('aria-pressed', li === button));
+      document.querySelectorAll('.portfolio-item').forEach(item => {
+        item.hidden = filter !== '*' && !item.matches(filter);
       });
+      AOS.refresh();
     });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
-    });
-
+    button.addEventListener('keydown', activateWithKeyboard);
   });
 
   /**
