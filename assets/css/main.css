@@ -182,7 +182,7 @@ h6 {
   background: color-mix(in srgb, var(--accent-color), transparent 15%);
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1199px) {
   .header .logo {
     order: 1;
   }
