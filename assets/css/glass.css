@@ -129,11 +129,14 @@ body::before {
   transition: opacity .35s;
 }
 .scrolled .header > .container-fluid::before { opacity: 1; }
-.scrolled .header .theme-toggle { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--nav-color), transparent 90%); border-color: color-mix(in srgb, var(--nav-color), transparent 75%); }
+.scrolled .header .theme-toggle, body:not(.index-page) .header .theme-toggle { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--nav-color), transparent 90%); border-color: color-mix(in srgb, var(--nav-color), transparent 75%); }
 
 /* Lighter green where the accent sits on the photo or the dark pill */
 .hero p span { color: #a8cc98; border-bottom-color: #a8cc98; }
 :root[data-theme="dark"] .scrolled .header { --nav-hover-color: #a8cc98; }
+/* Darker green on light glass, which turns grey over dark images */
+:root[data-theme="light"] .scrolled .header { --nav-hover-color: #38592d; }
+:root[data-theme="light"] .header { --nav-dropdown-hover-color: #38592d; }
 
 /* White nav over the photo in both themes until the pill forms */
 .index-page:not(.scrolled) .header { --nav-color: #fff; --nav-hover-color: #cfe6c4; }
@@ -170,6 +173,10 @@ body::before {
   .portfolio .portfolio-card,
   .skill-group { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* Keyboard focus skips the name link while the name is hidden. */
+@media (min-width: 1200px) { .index-page:not(.past-hero) .header .logo { visibility: hidden; } }
+@media (max-width: 1199px) { .index-page:not(.scrolled) .header .logo { visibility: hidden; } }
 
 /* 5. Skill groups */
 .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
