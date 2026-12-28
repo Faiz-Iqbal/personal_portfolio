@@ -1,0 +1,188 @@
+/* Liquid glass layer. Loaded after main.css. */
+:root {
+  --accent-strong: #4c7040;              /* button fill, white text passes AA */
+  --glass-tint: rgba(28, 32, 28, 0.52);
+  --glass-tint-strong: rgba(20, 24, 20, 0.72);
+  --glass-rim: rgba(255, 255, 255, 0.16);
+  --glass-shine: rgba(255, 255, 255, 0.34);
+  --glass-shadow: 0 10px 34px rgba(0, 0, 0, 0.34);
+  --glass-blur: 14px;
+  --glow-a: rgba(126, 161, 114, 0.40);
+  --glow-b: rgba(224, 122, 62, 0.26);
+  --glow-c: rgba(104, 82, 168, 0.32);
+}
+:root[data-theme="light"] {
+  --accent-strong: #456b39;
+  --glass-tint: rgba(255, 255, 255, 0.55);
+  --glass-tint-strong: rgba(255, 255, 255, 0.78);
+  --glass-rim: rgba(255, 255, 255, 0.75);
+  --glass-shine: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 10px 30px rgba(23, 37, 28, 0.12);
+  --glow-a: rgba(126, 171, 108, 0.50);
+  --glow-b: rgba(240, 160, 104, 0.38);
+  --glow-c: rgba(150, 132, 214, 0.34);
+}
+
+/* 1. Backdrop: one fixed layer, sections become see-through */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 38vmax at 12% 18%, var(--glow-a), transparent 70%),
+    radial-gradient(34vmax 34vmax at 88% 38%, var(--glow-c), transparent 70%),
+    radial-gradient(36vmax 36vmax at 42% 98%, var(--glow-b), transparent 70%);
+}
+.section:not(.hero), .footer { background-color: transparent; }
+.about::before { display: none; }
+
+/* 2. Shared material */
+.about .profile-card,
+.about .content-wrapper .details-grid .detail-item,
+.resume .experience-section .experience-cards .exp-card,
+.resume .experience-section .experience-cards .exp-card.featured,
+.resume .education-section .education-timeline .timeline-track .timeline-item .timeline-content,
+.services .service-item,
+.portfolio .portfolio-card,
+.skill-group,
+.error-404 .error-box {
+  background: var(--glass-tint);
+  border: 1px solid var(--glass-rim);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-shine),
+    inset 0 0 18px rgba(255, 255, 255, 0.05),
+    var(--glass-shadow);
+}
+.portfolio .portfolio-card .portfolio-content { background: transparent; }
+/* main.css sets a flat light-theme shadow on these cards; put the glass rim back. */
+:root[data-theme="light"] .portfolio .portfolio-card {
+  box-shadow: inset 0 1px 0 var(--glass-shine), inset 0 0 18px rgba(255, 255, 255, 0.05), var(--glass-shadow);
+}
+
+/* 3. Buttons */
+.header .btn-getstarted, .header .btn-getstarted:focus,
+.about .profile-card .profile-actions a.btn-primary,
+.portfolio .portfolio-card .portfolio-content .portfolio-open-project,
+.portfolio .portfolio-filters li.filter-active,
+.error-404 .error-box .error-actions a.btn-home,
+.scroll-top {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 45%), var(--accent-strong);
+  border: 1px solid color-mix(in srgb, var(--accent-strong), white 28%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 4px 14px rgba(0,0,0,.22);
+}
+.about .profile-card .profile-actions a.btn-secondary,
+.portfolio .portfolio-filters li:not(.filter-active),
+.about .profile-card .social-connect a {
+  background: color-mix(in srgb, var(--heading-color), transparent 92%);
+  border: 1px solid var(--glass-rim);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+}
+.portfolio .portfolio-filters li { border-radius: 999px; }
+.scroll-top { border-radius: 50%; }
+.hero .social-links a, .header .theme-toggle {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  -webkit-backdrop-filter: blur(6px) saturate(160%);
+  backdrop-filter: blur(6px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+/* 4. Header pill. Glass sits on ::before, never on .header itself:
+      a backdrop-filter there would trap the fixed mobile menu. */
+.header, .index-page .header, .scrolled .header, .index-page.scrolled .header,
+:root[data-theme="light"] .header {
+  --background-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.header > .container-fluid { transition: max-width .45s cubic-bezier(.2,.8,.2,1), padding .45s; }
+.header > .container-fluid::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--glass-tint-strong);
+  border: 1px solid var(--glass-rim);
+  box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--header-lens, blur(12px) saturate(170%));
+  backdrop-filter: var(--header-lens, blur(12px) saturate(170%));
+  opacity: 0;
+  transition: opacity .35s;
+}
+.scrolled .header > .container-fluid::before { opacity: 1; }
+.scrolled .header .theme-toggle { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--nav-color), transparent 90%); border-color: color-mix(in srgb, var(--nav-color), transparent 75%); }
+
+/* Lighter green where the accent sits on the photo or the dark pill */
+.hero p span { color: #a8cc98; border-bottom-color: #a8cc98; }
+:root[data-theme="dark"] .scrolled .header { --nav-hover-color: #a8cc98; }
+
+/* White nav over the photo in both themes until the pill forms */
+.index-page:not(.scrolled) .header { --nav-color: #fff; --nav-hover-color: #cfe6c4; }
+
+@media (min-width: 1200px) {
+  .scrolled .header > .container-fluid { max-width: 760px; padding-inline: 26px 14px; }
+  .scrolled.past-hero .header > .container-fluid, .scrolled:not(.index-page) .header > .container-fluid { max-width: 1060px; }
+  .index-page .header .logo { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .45s; }
+  .index-page.past-hero .header .logo { max-width: 300px; }
+  .header .logo h1 { font-size: 22px; font-weight: 600; }
+  .header .navmenu { margin-inline: auto; }
+  .scrolled .navmenu a, .scrolled .navmenu a:focus { padding-block: 12px; font-size: 15px; }
+}
+@media (max-width: 1199px) {
+  .header > .container-fluid { width: calc(100% - 24px); padding-inline: 18px 8px; }
+  .index-page.scrolled .header .logo .sitename { opacity: 1; visibility: visible; transform: none; }
+  .mobile-nav-active .navmenu > ul {
+    bottom: auto;
+    inset-inline: 12px;
+    border-radius: 24px;
+    background: var(--glass-tint-strong);
+    border: 1px solid var(--glass-rim);
+    box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+  }
+  .mobile-nav-active .header .theme-toggle { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+  /* Blurring a soft glow looks the same as not blurring it, so skip the cost on phones. */
+  .about .profile-card,
+  .about .content-wrapper .details-grid .detail-item,
+  .resume .experience-section .experience-cards .exp-card,
+  .resume .education-section .education-timeline .timeline-track .timeline-item .timeline-content,
+  .services .service-item,
+  .portfolio .portfolio-card,
+  .skill-group { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* 5. Skill groups */
+.skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.skill-group { border-radius: 16px; padding: 20px; }
+.skill-group h4 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+.skill-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-group li { padding: 5px 12px; border-radius: 999px; font-size: 13px; background: color-mix(in srgb, var(--accent-color), transparent 86%); border: 1px solid color-mix(in srgb, var(--accent-color), transparent 70%); }
+@media (max-width: 576px) { .skill-groups { grid-template-columns: 1fr; } }
+
+/* 6. Project grid: equal heights, button pinned to the bottom */
+.portfolio .portfolio-item[hidden] { display: none; }
+.portfolio .portfolio-card { height: 100%; margin-bottom: 0; }
+.portfolio .portfolio-card .portfolio-content { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.portfolio .portfolio-card .portfolio-content .project-description { margin-bottom: 18px; }
+.portfolio .portfolio-card .portfolio-content .portfolio-open-project { margin: auto 0 0; padding: 10px 18px; font-size: 13px; }
+
+/* 7. Fallbacks */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-tint: #1c1c1c; --glass-tint-strong: #1c1c1c; }
+  :root[data-theme="light"] { --glass-tint: #fff; --glass-tint-strong: #fff; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-tint: #1c1c1c; --glass-tint-strong: #1c1c1c; }
+  :root[data-theme="light"] { --glass-tint: #fff; --glass-tint-strong: #fff; }
+  body::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header > .container-fluid, .header > .container-fluid::before, .header .logo { transition: none !important; }
+}
