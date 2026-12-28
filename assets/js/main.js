@@ -100,9 +100,21 @@
     document.querySelector('body').classList.toggle('mobile-nav-active');
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
+    const isOpen = mobileNavToggleBtn.classList.contains('bi-x');
+    mobileNavToggleBtn.setAttribute('aria-expanded', isOpen);
+    mobileNavToggleBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   }
+
+  // Let Enter and Space work on elements that act as buttons.
+  function activateWithKeyboard(event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    event.currentTarget.click();
+  }
+
   if (mobileNavToggleBtn) {
     mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
+    mobileNavToggleBtn.addEventListener('keydown', activateWithKeyboard);
   }
 
   /**

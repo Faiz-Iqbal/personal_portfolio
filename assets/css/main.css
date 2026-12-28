@@ -1818,7 +1818,7 @@ section,
   color: var(--heading-color);
 }
 
-.services p {
+.services .service-item p {
   font-size: 14px;
   line-height: 1.6;
   color: color-mix(in srgb, var(--default-color), transparent 25%);
@@ -1939,7 +1939,7 @@ section,
     font-size: 18px;
   }
 
-  .services p {
+  .services .service-item p {
     font-size: 13px;
   }
 
